@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>SmartTrack Home | Vehicle Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">ST</span><span>SmartTrack<span class="brand-light"> Home</span><small>VEHICLE SECURITY SYSTEM</small></span></a>
+    <div class="side-label">MENU UTAMA</div>
+    <a class="nav active" href="#overview"><span>▦</span> Ringkasan</a>
+    <a class="nav" href="#location"><span>⌖</span> Lokasi Kendaraan</a>
+    <a class="nav" href="#security"><span>◈</span> Keamanan</a>
+    <a class="nav" href="#activity"><span>◷</span> Riwayat Aktivitas</a>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon">?</div><b>Butuh bantuan?</b><p>Periksa koneksi perangkat dan konfigurasi Blynk.</p><a href="#settings">Lihat pengaturan →</a></div>
+      <div class="profile"><div class="avatar">ST</div><div><b>SmartTrack User</b><small>Pemilik kendaraan</small></div><span class="dots">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main" id="overview">
+    <header class="topbar">
+      <div><div class="eyebrow">MONITORING CENTER / OVERVIEW</div><h1>Dashboard Kendaraan</h1><p class="sub">Pantau keamanan kendaraan Anda dalam satu tempat.</p></div>
+      <div class="top-actions"><span class="live-pill"><i></i><span id="connection-label">MODE DEMO</span></span><button class="icon-btn" id="refreshBtn" title="Perbarui data">↻</button><div class="avatar">ST</div></div>
+    </header>
+
+    <section class="welcome-row">
+      <div><div class="date-line" id="today">SENIN, 14 DESEMBER 2026</div><h2>Selamat datang kembali<span class="blue">.</span></h2><p>Berikut kondisi terkini sistem keamanan kendaraan Anda.</p></div>
+      <div class="vehicle-chip"><div class="car-icon">▰</div><div><small>KENDARAAN TERDAFTAR</small><b>SmartTrack Vehicle 01</b></div><span class="chevron">⌄</span></div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><div class="stat-head"><span>Status perangkat</span><span class="stat-icon blue-bg">⌁</span></div><div class="stat-value" id="device-status">Demo aktif</div><div class="stat-foot"><span class="dot green"></span><span id="device-caption">Menunggu koneksi Blynk</span></div></article>
+      <article class="stat-card"><div class="stat-head"><span>Status GPS</span><span class="stat-icon purple-bg">⌖</span></div><div class="stat-value" id="gps-status">Siap digunakan</div><div class="stat-foot"><span class="dot green"></span><span>Data lokasi perangkat</span></div></article>
+      <article class="stat-card"><div class="stat-head"><span>Sensor getaran</span><span class="stat-icon orange-bg">ϟ</span></div><div class="stat-value" id="vibration-status">Normal</div><div class="stat-foot"><span class="dot green" id="vibration-dot"></span><span id="vibration-caption">Tidak ada indikasi getaran</span></div></article>
+      <article class="stat-card"><div class="stat-head"><span>Kamera kendaraan</span><span class="stat-icon cyan-bg">▣</span></div><div class="stat-value" id="camera-status">Standby</div><div class="stat-foot"><span class="dot gray" id="camera-dot"></span><span id="camera-caption">Status kamera dari perangkat</span></div></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel map-panel" id="location">
+        <div class="panel-heading"><div><div class="eyebrow">LIVE TRACKING</div><h3>Lokasi Kendaraan</h3></div><span class="tag"><i class="dot green"></i> GPS MONITOR</span></div>
+        <div class="map-placeholder">
+          <div class="map-grid"></div><div class="road road-a"></div><div class="road road-b"></div><div class="road road-c"></div>
+          <div class="map-label label-a">JALAN UTAMA</div><div class="map-label label-b">AREA PEMANTAUAN</div>
+          <div class="map-pin"><span></span><b>ST</b></div>
+          <div class="map-overlay"><small>KOORDINAT TERAKHIR</small><b id="coordinates">-6.200000, 106.816666</b><span id="location-note">Lokasi contoh — menunggu data GPS</span></div>
+          <div class="map-controls"><button title="Perbesar">+</button><button title="Perkecil">−</button></div>
+        </div>
+        <div class="map-footer"><div><small>Latitude</small><b id="latitude">-6.200000</b></div><div><small>Longitude</small><b id="longitude">106.816666</b></div><a id="maps-link" href="https://www.google.com/maps" target="_blank" rel="noreferrer">Buka Google Maps ↗</a></div>
+      </article>
+
+      <article class="panel security-panel" id="security">
+        <div class="panel-heading"><div><div class="eyebrow">PROTECTION SYSTEM</div><h3>Keamanan Kendaraan</h3></div><span class="shield">⬡</span></div>
+        <div class="security-status"><div class="shield-large">✓</div><div><b id="security-title">Sistem dalam kondisi aman</b><p id="security-description">Belum ada indikasi gangguan keamanan.</p></div></div>
+        <div class="security-row"><span><i class="mini-icon orange">ϟ</i> Deteksi getaran</span><b id="security-vibration">Normal</b></div>
+        <div class="security-row"><span><i class="mini-icon cyan">▣</i> Kamera</span><b id="security-camera">Standby</b></div>
+        <div class="security-row"><span><i class="mini-icon purple">⌖</i> Pelacakan GPS</span><b id="security-gps">Menunggu data</b></div>
+        <div class="security-note"><span>ⓘ</span> Status keamanan mengikuti data yang dikirim perangkat ke Blynk.</div>
+      </article>
+    </section>
+
+    <section class="panel activity-panel" id="activity">
+      <div class="panel-heading"><div><div class="eyebrow">SYSTEM LOG</div><h3>Aktivitas Terbaru</h3></div><span class="muted" id="last-update">Belum ada sinkronisasi</span></div>
+      <div class="activity-list" id="activity-list">
+        <div class="activity-item"><span class="activity-symbol blue-bg">⌁</span><div><b>Dashboard siap digunakan</b><small>Website berjalan dalam mode demo.</small></div><time>Baru saja</time></div>
+        <div class="activity-item"><span class="activity-symbol green-bg">✓</span><div><b>Sistem monitoring disiapkan</b><small>Hubungkan token Blynk untuk menerima data perangkat.</small></div><time>—</time></div>
+      </div>
+    </section>
+
+    <section class="panel settings-panel" id="settings">
+      <div class="panel-heading"><div><div class="eyebrow">DEVICE INTEGRATION</div><h3>Integrasi Blynk IoT</h3></div><span class="tag neutral">BACKEND API</span></div>
+      <p class="settings-copy">Website mengambil data melalui backend lokal/server. Token autentikasi Blynk disimpan di file <code>.env</code>, bukan di browser.</p>
+      <div class="pin-grid"><div><small>Latitude</small><b>V0</b></div><div><small>Longitude</small><b>V1</b></div><div><small>Getaran</small><b>V2</b></div><div><small>Kamera</small><b>V3</b></div><div><small>Status GPS</small><b>V4</b></div><div><small>Status perangkat</small><b>V5</b></div></div>
+      <div class="settings-foot"><span class="dot gray"></span><span id="integration-note">Demo aktif. Lengkapi konfigurasi .env untuk menghubungkan Blynk.</span></div>
+    </section>
+    <footer>© 2026 SmartTrack Home <span>IoT Vehicle Security & Monitoring System</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
